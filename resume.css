@@ -1,0 +1,131 @@
+body {
+  background: #f7f4ef;
+  color: #252621;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+.navbar {
+  background: #fffdf8;
+  border-block-end: 1px solid #e9e1d4;
+}
+
+.navbar .container {
+  gap: 0.3rem 1rem;
+}
+
+.navbar .nav-link,
+footer a {
+  color: #623b25;
+  text-decoration-thickness: 0.1em;
+}
+
+.navbar .nav-link {
+  padding-inline: 0.45rem;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+  text-decoration: underline;
+}
+
+header.masthead {
+  height: auto;
+  min-height: 0;
+  padding: clamp(4rem, 10vw, 7rem) 0;
+  color: white;
+  background-image: linear-gradient(105deg, rgba(35, 24, 18, 0.92), rgba(35, 24, 18, 0.75)),
+    url("../assets/img/bg-masthead.jpg");
+  background-position: center;
+}
+
+header.masthead h1 {
+  max-width: 15ch;
+  margin-block-end: 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 8vw, 5.4rem);
+  line-height: 1.04;
+}
+
+.masthead p {
+  max-width: 52ch;
+  color: #fff4e2;
+  font-size: 1.15rem;
+}
+
+.masthead .btn {
+  margin-block-start: 0.4rem;
+  padding: 0.65rem 1.2rem;
+  font-weight: 650;
+}
+
+.resume-grid > section {
+  scroll-margin-top: 1.5rem;
+}
+
+.resume-panel {
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid #e9e1d4;
+  border-radius: 0.75rem;
+  background: #fffdf8;
+}
+
+.resume-panel h2 {
+  margin-block-end: 1rem;
+  color: #623b25;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.resume-panel h3 {
+  font-family: inherit;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.resume-entry + .resume-entry {
+  margin-top: 1.25rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #e9e1d4;
+}
+
+.resume-entry h3 {
+  margin-bottom: 0.2rem;
+}
+
+.entry-organization {
+  margin: 0;
+  font-weight: 650;
+}
+
+.entry-dates {
+  margin-bottom: 0.45rem;
+  color: #555b51;
+  font-size: 0.91rem;
+}
+
+.resume-entry p:last-child {
+  margin-bottom: 0;
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.4rem 1.6rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.jump-to-content {
+  position: absolute;
+  z-index: 2;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.6rem 1rem;
+  transform: translateY(-200%);
+  background: #fff;
+  color: #623b25;
+}
+
+.jump-to-content:focus {
+  transform: none;
+}

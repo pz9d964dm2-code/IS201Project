@@ -1,0 +1,52 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #555555;
+    background-color: rgb(229, 229, 151);
+}
+
+li {
+    font-size: 14px;
+    font-style: italic;
+}
+
+a {
+    color: maroon;
+}
+
+a:visited {
+    color: blue;
+}
+
+.common {
+    padding: 5px;
+}
+
+.header {
+    border-bottom: 1px solid #555555;
+}
+
+.mainbody {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.footer {
+    border-top: 1px solid #555555;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+iframe {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.chart {
+    overflow-x: auto;
+}

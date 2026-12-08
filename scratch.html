@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis</title>
+    <link rel="stylesheet" href="css/scratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+    <div class="common header" id="top">
+        <a href="index.html">Resume</a> |
+        <a href="app.html">Tennis Scorekeeper</a> |
+        <a href="#chart">Tableau Chart</a>
+    </div>
+
+    <div class="common mainbody">
+        <h1>Tennis</h1>
+        <p>I love playing tennis. Here are a few basics about the game.</p>
+
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Tennis_Racquets_and_Balls_on_a_Clay_Court.jpg/960px-Tennis_Racquets_and_Balls_on_a_Clay_Court.jpg"
+             width="225" height="300" alt="A tennis racket and two tennis balls on a clay court">
+       
+        <h2>How to Keep Score</h2>
+        <ol>
+            <li>Points in a game
+                <ul>
+                    <li>The score goes from love (zero) to 15, 30, and 40.</li>
+                    <li>At 40–40, the score is called deuce.</li>
+                    <li>From deuce, you have to win two points in a row to win the game.</li>
+                </ul>
+            </li>
+            <li>Games in a set
+                <ul>
+                    <li>Win six games with a two-game lead to win the set.</li>
+                    <li>At 6–6, play a tiebreak.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h2>Tennis Video</h2>
+        
+
+                <iframe width="1035" height="582" src="https://www.youtube.com/embed/RGTGDCGDQrw" title="How to play tennis in under 3 minutes (beginners guide)🎾" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        
+
+        <h2 id="chart">Jannik Sinner's Tennis Results</h2>
+       
+        <div class="chart" tabindex="0" role="region" aria-label="Interactive tennis results">
+            <tableau-viz
+                src="https://public.tableau.com/views/2026_07_29_WW30_Tennis_Career_Ladder_Chart/2026_07_29_WW30_Tennis_Career_Ladder_Chart"
+                width="1500" height="840" toolbar="bottom" hide-tabs>
+            </tableau-viz>
+        </div>
+       
+    </div>
+
+    <div class="common footer">
+        <a href="#top">Back to Top</a>
+    </div>
+</body>
+</html>

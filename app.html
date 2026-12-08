@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tennis Scorekeeper | On Court</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2e8;
+      --ink: #172e25;
+      --green: #123c2d;
+      --lime: #dcfa76;
+      --line: #d7dfd5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100% - 1.5rem, 46rem);
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    a { color: #1d513d; text-underline-offset: 0.2em; }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      margin: 0.65rem 0 0.35rem;
+      font: bold clamp(2.4rem, 8vw, 4.5rem)/1.04 Georgia, serif;
+      letter-spacing: -0.045em;
+    }
+
+    .board {
+      margin-top: 1.3rem;
+      overflow: hidden;
+      border-radius: 0.8rem;
+      background: var(--green);
+      color: white;
+    }
+
+    .mode {
+      padding: 0.8rem 1.05rem;
+      border-bottom: 1px solid #608073;
+      font-weight: 750;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      padding: 0.7rem 0.6rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    th:first-child {
+      width: 54%;
+      padding-left: 1rem;
+      text-align: left;
+    }
+
+    thead th {
+      color: #d9e8dd;
+      font-size: 0.88rem;
+    }
+
+    tbody tr { border-top: 1px solid #608073; }
+
+    tbody td {
+      color: var(--lime);
+      font-size: clamp(1.25rem, 5vw, 2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .serving {
+      display: inline-block;
+      margin-inline-start: 0.4rem;
+      border-radius: 0.25rem;
+      padding: 0.12rem 0.28rem;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.73rem;
+      font-weight: 850;
+    }
+
+    .serving[hidden] { display: none; }
+
+    .status {
+      min-height: 3.5em;
+      padding: 0.65rem 1rem 0.9rem;
+      border-top: 1px solid #608073;
+      color: #eef7e8;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.8rem;
+    }
+
+    button, input, select { font: inherit; }
+
+    button {
+      min-height: 2.8rem;
+      border: 1px solid transparent;
+      border-radius: 0.45rem;
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+      font-weight: 735;
+      overflow-wrap: anywhere;
+    }
+
+    .point {
+      min-height: 3.5rem;
+      background: var(--lime);
+      color: var(--ink);
+      border-color: #a4bd5a;
+    }
+
+    .secondary,
+    form button {
+      background: #fffdf5;
+      color: var(--ink);
+      border-color: #a1b5a6;
+    }
+
+    button:hover:enabled { filter: brightness(0.95); }
+
+    button:disabled {
+      background: #e5e9dc;
+      border-color: #d0d7c8;
+      color: #576858;
+      cursor: default;
+    }
+
+    :focus-visible {
+      outline: 3px solid #945014;
+      outline-offset: 3px;
+    }
+
+    details {
+      margin-top: 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      padding: 0.85rem 1rem;
+      background: #fffdf5;
+    }
+
+    summary { cursor: pointer; font-weight: 750; }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.8rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.25rem;
+      align-content: end;
+      font-size: 0.93rem;
+      font-weight: 650;
+    }
+
+    input, select {
+      min-width: 0;
+      min-height: 2.5rem;
+      border: 1px solid #a1b5a6;
+      border-radius: 0.35rem;
+      padding: 0.35rem 0.45rem;
+      background: white;
+      color: var(--ink);
+    }
+
+    form button { align-self: end; }
+
+    @media (max-width: 23rem) {
+      form { grid-template-columns: 1fr; }
+      th, td { padding-inline: 0.35rem; }
+      th:first-child { padding-left: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="scratch.html">← Back to the tennis guide</a>
+    <h1>Tennis Scorekeeper</h1>
+    <p>Tap the player who wins each point. The board keeps score for one standard tiebreak set.</p>
+
+    <section class="board" aria-label="Current set score">
+      <p id="mode" class="mode">Set in progress</p>
+      <table aria-label="Point and game totals">
+        <thead>
+          <tr><th scope="col">Player</th><th scope="col">Games</th><th scope="col" id="points-heading">Points</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span id="name-a">Player A</span><span class="serving" id="serve-a">Serving</span></th>
+            <td id="games-a">0</td><td id="points-a">Love</td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="name-b">Player B</span><span class="serving" id="serve-b" hidden>Serving</span></th>
+            <td id="games-b">0</td><td id="points-b">Love</td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="status" class="status" role="status" aria-atomic="true">Player A serves first.</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="point" id="point-a">Point to Player A</button>
+      <button type="button" class="point" id="point-b">Point to Player B</button>
+      <button type="button" class="secondary" id="undo" disabled>Undo last point</button>
+      <button type="button" class="secondary" id="reset" disabled>Reset set</button>
+    </div>
+
+    <details id="setup">
+      <summary>Names and first server</summary>
+      <form id="set-options">
+        <label>Player A <input id="input-a" maxlength="25" autocomplete="off"></label>
+        <label>Player B <input id="input-b" maxlength="25" autocomplete="off"></label>
+        <label>First server
+          <select id="first-server">
+            <option value="0">Player A</option>
+            <option value="1">Player B</option>
+          </select>
+        </label>
+        <button type="submit">Start new set</button>
+      </form>
+    </details>
+    <noscript><p>Enable JavaScript in your browser to keep score.</p></noscript>
+  </main>
+
+  <script>
+    const pointLabels = ["Love", "15", "30", "40"];
+
+    function newSet(firstServer = 0) {
+      return {
+        firstServer,
+        games: [0, 0],
+        points: [0, 0],
+        tiebreak: false,
+        winner: null,
+        lastGameWinner: null,
+      };
+    }
+
+    function addPoint(previous, player) {
+      if (previous.winner !== null) return previous;
+      const next = structuredClone(previous);
+      const opponent = 1 - player;
+      const target = next.tiebreak ? 7 : 4;
+      next.points[player] += 1;
+      next.lastGameWinner = null;
+
+      if (next.points[player] < target || next.points[player] - next.points[opponent] < 2) {
+        return next;
+      }
+
+      next.games[player] += 1;
+      next.lastGameWinner = player;
+      if (next.tiebreak || (next.games[player] >= 6 && next.games[player] - next.games[opponent] >= 2)) {
+        next.winner = player;
+      }
+
+      if (!next.tiebreak) {
+        next.points = [0, 0];
+        next.tiebreak = next.games[0] === 6 && next.games[1] === 6;
+      }
+      return next;
+    }
+
+    function serverFor(set) {
+      const gamesPlayed = set.games[0] + set.games[1];
+      const tiebreakPoints = set.points[0] + set.points[1];
+      const serveChanges = set.tiebreak ? Math.ceil(tiebreakPoints / 2) : 0;
+      return (set.firstServer + gamesPlayed + serveChanges) % 2;
+    }
+
+    function pointLabel(set, player) {
+      const own = set.points[player];
+      const other = set.points[1 - player];
+      if (set.tiebreak) return String(own);
+      if (own >= 4 && own > other) return "Ad";
+      return pointLabels[Math.min(own, 3)];
+    }
+
+    const get = (id) => document.getElementById(id);
+    const seats = ["a", "b"];
+    let names = ["Player A", "Player B"];
+    let set = newSet();
+    const history = [];
+
+    function scoreMessage(server) {
+      if (set.winner !== null) {
+        const winner = set.winner;
+        return `${names[winner]} wins the set ${set.games[winner]}–${set.games[1 - winner]}.`;
+      }
+      const serving = `${names[server]} to serve.`;
+      if (set.tiebreak) return `First to at least 7 points, by two. ${serving}`;
+      if (set.lastGameWinner !== null) {
+        return `Game to ${names[set.lastGameWinner]}. ${serving}`;
+      }
+      const [a, b] = set.points;
+      if (a >= 3 && b >= 3) {
+        return a === b ? `Deuce. ${serving}` : `Advantage ${names[a > b ? 0 : 1]}. ${serving}`;
+      }
+      return `${names[server]} to serve. ${pointLabel(set, server)}–${pointLabel(set, 1 - server)}.`;
+    }
+
+    function render() {
+      const server = serverFor(set);
+      const complete = set.winner !== null;
+      get("mode").textContent = complete ? "Set complete" : set.tiebreak ? "Tiebreak" : "Set in progress";
+      get("points-heading").textContent = set.tiebreak ? "Tiebreak" : "Points";
+      seats.forEach((seat, player) => {
+        get(`name-${seat}`).textContent = names[player];
+        get(`games-${seat}`).textContent = set.games[player];
+        get(`points-${seat}`).textContent = pointLabel(set, player);
+        get(`serve-${seat}`).hidden = complete || server !== player;
+        const button = get(`point-${seat}`);
+        button.textContent = `Point to ${names[player]}`;
+        button.disabled = complete;
+      });
+      get("status").textContent = scoreMessage(server);
+      get("undo").disabled = history.length === 0;
+      get("reset").disabled = history.length === 0;
+    }
+
+    seats.forEach((seat, player) => {
+      get(`point-${seat}`).addEventListener("click", () => {
+        history.push(set);
+        set = addPoint(set, player);
+        render();
+      });
+    });
+
+    get("undo").addEventListener("click", () => {
+      set = history.pop();
+      render();
+    });
+
+    get("reset").addEventListener("click", () => {
+      if (!window.confirm("Clear the current set score?")) return;
+      history.length = 0;
+      set = newSet(set.firstServer);
+      render();
+    });
+
+    get("set-options").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (history.length && !window.confirm("Start a new set and clear the current score?")) return;
+      names = seats.map((seat, player) => get(`input-${seat}`).value.trim() || `Player ${seats[player].toUpperCase()}`);
+      set = newSet(Number(get("first-server").value));
+      history.length = 0;
+      get("setup").open = false;
+      render();
+      get("point-a").focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>
